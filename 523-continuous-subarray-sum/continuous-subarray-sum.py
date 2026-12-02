@@ -2,19 +2,23 @@ class Solution:
     def checkSubarraySum(self, nums: list[int], k: int) -> bool:
         freq={0:-1}
         prefix=0
-        remainder=0
+        rem=0
+        maxi=0
         for i in range(len(nums)):
             prefix+=nums[i]
-            remainder=prefix%k
-            if remainder in freq:
-                a=i-freq[remainder]
-                if a>=2:
-                    return True
+            rem=prefix%k
+            if rem in freq:
+                maxi=max(maxi,i-freq[rem])
             else:
-                freq[remainder]=i
+                freq[rem]=i
+        if maxi>=2:
+            return True
+        return False
+
+       
         
        
-        return False
+       
        
         
           
