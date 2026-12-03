@@ -3,10 +3,10 @@ class Solution:
         left=0
         right=0
         maxi=0
-        seen=[]
+        seen=set()
         while right<len(s):
             if s[right] not in seen:
-                seen.append(s[right])
+                seen.add(s[right])
                 right+=1
             else:
                 maxi=max(maxi,len(seen))
